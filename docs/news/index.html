@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">dsTidyverseClient</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.2</span>
       </span>
     </div>
 
@@ -52,6 +52,15 @@
     </div>
 
     <div class="section level2">
+<h2 class="page-header" data-toc-text="1.1.2" id="version-112">Version 1.1.2<a class="anchor" aria-label="anchor" href="#version-112"></a></h2>
+<ul><li>Fixed a bug where expressions not wrapped in <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> were silently altered before being sent to the server, for example <code>mpg &gt; 20</code> became <code>mpg &gt; 2</code>. These now raise an error. Please check any analyses run with earlier versions without <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code>
+</li>
+<li>Fixed a bug where every <code>list(</code> within an expression was removed, not just the outer one</li>
+<li>
+<code>newobj</code> must now be a single non-empty character string, and <code>ds.select</code> now checks <code>newobj</code> and <code>df.name</code>
+</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1.0" id="version-110">Version 1.1.0<small>2026-04-29</small><a class="anchor" aria-label="anchor" href="#version-110"></a></h2>
 <ul><li>Added <code>%</code> encoding support for date format strings, enabling date formats (e.g. <code>"%Y-%m-%d"</code>) to be passed through the parser in functions like <code>ds.mutate</code>
 </li>
@@ -79,7 +88,7 @@
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer></div>
