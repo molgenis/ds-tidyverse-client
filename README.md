@@ -33,6 +33,7 @@ Tidyverse packages can be included.
 
 ### From the `broom` package:
 - **`tidy`**: Summarise the results of `ds.glm`, `ds.glmSLMA`, `ds.lmerSLMA` and `ds.glmerSLMA` as one row per term and cohort.
+- **`glance`**: Summarise the same models in one row of model-level statistics, or one row per cohort.
 
 ### From the `tibble` package:
 - **`as_tibble`**: Convert data to a tibble.
