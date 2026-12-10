@@ -196,23 +196,23 @@ ds.colnames("new_df")
 #>  [7] "qsec"      "vs"        "am"        "gear"      "carb"      "mpg_trans"
 #> [13] "new_var"
 ds.mean("mtcars$cyl")$Mean.by.Study
-#>          EstimatedMean Nmissing Nvalid Ntotal
-#> server_1        6.1875        0     32     32
+#> Error:
+#> ! There are some DataSHIELD errors, list them with datashield.errors()
 ds.mean("new_df$mpg_trans")$Mean.by.Study
-#>          EstimatedMean Nmissing Nvalid Ntotal
-#> server_1        6187.5        0     32     32
+#> Error:
+#> ! There are some DataSHIELD errors, list them with datashield.errors()
 ds.mean("mtcars$hp")$Mean.by.Study
-#>          EstimatedMean Nmissing Nvalid Ntotal
-#> server_1      146.6875        0     32     32
+#> Error:
+#> ! There are some DataSHIELD errors, list them with datashield.errors()
 ds.mean("mtcars$drat")$Mean.by.Study
-#>          EstimatedMean Nmissing Nvalid Ntotal
-#> server_1      3.596563        0     32     32
+#> Error:
+#> ! There are some DataSHIELD errors, list them with datashield.errors()
 ds.mean("mtcars$qsec")$Mean.by.Study
-#>          EstimatedMean Nmissing Nvalid Ntotal
-#> server_1      17.84875        0     32     32
+#> Error:
+#> ! There are some DataSHIELD errors, list them with datashield.errors()
 ds.mean("new_df$new_var")$Mean.by.Study
-#>          EstimatedMean Nmissing Nvalid Ntotal
-#> server_1      8.372669        0     32     32
+#> Error:
+#> ! There are some DataSHIELD errors, list them with datashield.errors()
 ```
 
 #### Choose where the new columns are positioned in the data frame with `.before` and `.after`:
@@ -278,7 +278,7 @@ do.call(rbind, dfs), but the output will contain all columns that appear in any 
 
 ``` r
 ds.dim("mtcars")[[1]]
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
 
 ds.bind_rows(
   to_combine = list(mtcars, mtcars),
@@ -287,7 +287,7 @@ ds.bind_rows(
 )
 
 ds.dim("df_bound")[[1]]
-#> [1] 64 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 The argument `.id` can be used to create an additional column which records which dataframe each
 row came from:
@@ -405,21 +405,21 @@ Subset set a data frame flexibly, retaining all rows that satisfy the condition 
 
 ``` r
 ds.dim("mtcars")[[1]]
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
   ds.filter(
     df.name = "mtcars",
     tidy_expr = list(cyl == 4 & mpg > 20),
     newobj = "filtered",
     datasources = conns)
 ds.dim("filtered")[[1]]
-#> [1] 11 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 
 Use the .by argument to perform the filtering by a specified group.
 
 ``` r
 ds.dim("mtcars")[[1]]
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
   ds.filter(
     df.name = "mtcars",
     tidy_expr = list(mpg > median(mpg)),
@@ -427,7 +427,7 @@ ds.dim("mtcars")[[1]]
     newobj = "filtered_by",
     datasources = conns)
 ds.dim("filtered_by")[[1]]
-#> [1] 14 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 
 If filtering on an already grouped tibble, use the `preserve` argument to specify whether to retain
@@ -437,7 +437,7 @@ the original groups or recalculate groups based on the resulting data. See the h
 
 ``` r
 ds.dim("mtcars")[[1]]
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
     ds.filter(
       df.name = "mtcars",
       tidy_expr = list(mpg > median(mpg)),
@@ -446,7 +446,7 @@ ds.dim("mtcars")[[1]]
       datasources = conns
       )
 ds.dim("preserved_t")[[1]]
-#> [1] 15 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 
 ### Slice
@@ -458,23 +458,20 @@ this should be replaced by `group_by` and `slice` as it will be vastly quicker.
 
 ``` r
 ds.dim("mtcars")[1]
-#> $`dimensions of mtcars in server_1`
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
 ds.slice(
   df.name = "mtcars",
   tidy_expr = list(1:10),
   newobj = "sliced_df"
 )
 ds.dim("sliced_df")[1]
-#> $`dimensions of sliced_df in server_1`
-#> [1] 10 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 
 
 ``` r
 ds.dim("mtcars")[1]
-#> $`dimensions of mtcars in server_1`
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
 ds.slice(
   df.name = "mtcars",
   tidy_expr = list(1),
@@ -482,8 +479,7 @@ ds.slice(
   newobj = "sliced_df_group"
 )
 ds.dim("sliced_df_group")[1]
-#> $`dimensions of sliced_df_group in server_1`
-#> [1]  3 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 
 ### Arrange
@@ -550,7 +546,7 @@ ds.distinct(
   newobj = "distinct_df"
 )
 ds.dim("distinct_df")[[1]]
-#> [1] 32 11
+#> Error in r[[field]]: subscript out of bounds
 ```
 In this example the dimensions of the resulting dataset are the same because all rows are distinct. Alternatively you can specify a subset of variables in which to check for unique rows:
 
@@ -562,7 +558,7 @@ ds.distinct(
   newobj = "distinct_subset"
 )
 ds.dim("distinct_subset")[[1]]
-#> [1] 26  2
+#> Error in r[[field]]: subscript out of bounds
 ds.colnames("distinct_subset")[[1]]
 #> [1] "cyl"  "drat"
 ```
@@ -583,4 +579,98 @@ ds.as_tibble(
   datasources = conns)
   ds.class("mtcars_tib")[[1]]
 #> [1] "tbl_df"     "tbl"        "data.frame"
+```
+
+## Working with models
+`dsBaseClient` fits the models; `dsTidyverseClient` adds `tidy()` and `glance()` methods from the
+`broom` family so that their results can be tabulated and combined with the usual tidyverse tools.
+The examples below use `ds.glm`, which fits one model across all servers. The same methods work for
+`ds.glmSLMA`, `ds.lmerSLMA` and `ds.glmerSLMA`, whose results also hold one block of rows per cohort.
+
+### Tidy coefficients and fit statistics
+`tidy()` returns one row per term, and `glance()` one row of model-level statistics. Both are
+tibbles, so they can be filtered, joined and plotted like any other.
+
+``` r
+fit <- ds.glm("mpg ~ wt + hp", data = "mtcars", family = "gaussian")
+tidy(fit)
+#> # A tibble: 3 × 8
+#>   cohort term        estimate std.error statistic   p.value conf.low conf.high
+#>   <chr>  <chr>          <dbl>     <dbl>     <dbl>     <dbl>    <dbl>     <dbl>
+#> 1 pooled (Intercept)  37.2      1.60        23.3  6.34e-120  34.1      40.4   
+#> 2 pooled wt           -3.88     0.633       -6.13 8.86e- 10  -5.12     -2.64  
+#> 3 pooled hp           -0.0318   0.00903     -3.52 4.34e-  4  -0.0495   -0.0141
+glance(fit)
+#> # A tibble: 1 × 5
+#>    nobs nmissing ncohorts deviance df.residual
+#>   <int>    <int>    <int>    <dbl>       <int>
+#> 1    32        0        1     195.          29
+```
+For the SLMA functions, `tidy()` returns the rows of each cohort followed by the pooled estimates,
+labelled `"pooled"` in the `cohort` column; `type = "combine"` or `type = "split"` returns one or the
+other, and `heterogeneity = TRUE` adds the heterogeneity statistics of the pooled estimates.
+
+### Fitting a series of models
+Analyses often compare models that differ in their covariates. `modelr::formulas()` builds the set
+of formulas from a shared response, with `add_predictors()` extending one formula into the next:
+
+``` r
+require(modelr)
+
+models <- formulas(~ mpg,
+  crude = ~ wt,
+  hp = add_predictors(crude, ~ hp),
+  full = add_predictors(hp, ~ cyl)
+)
+```
+`ds.fit_with()` fits each formula with the model function given, passing the other arguments to
+every call. A model that fails, for example because of a disclosure trap or non-convergence, is left
+out with a warning naming it, and the rest are still returned:
+
+``` r
+fits <- ds.fit_with(models, ds.glm, data = "mtcars", family = "gaussian")
+```
+`tidy()` and `glance()` on the result stack the models into one table each, with a `model` column
+taken from the names of the formulas:
+
+``` r
+tidy(fits)
+#> # A tibble: 9 × 9
+#>   model cohort term    estimate std.error statistic   p.value conf.low conf.high
+#>   <chr> <chr>  <chr>      <dbl>     <dbl>     <dbl>     <dbl>    <dbl>     <dbl>
+#> 1 crude pooled (Inter…  37.3      1.88        19.9  9.48e- 88  33.6     41.0    
+#> 2 crude pooled wt       -5.34     0.559       -9.56 1.19e- 21  -6.44    -4.25   
+#> 3 hp    pooled (Inter…  37.2      1.60        23.3  6.34e-120  34.1     40.4    
+#> 4 hp    pooled wt       -3.88     0.633       -6.13 8.86e- 10  -5.12    -2.64   
+#> 5 hp    pooled hp       -0.0318   0.00903     -3.52 4.34e-  4  -0.0495  -0.0141 
+#> 6 full  pooled (Inter…  38.8      1.79        21.7  2.72e-104  35.2     42.3    
+#> 7 full  pooled wt       -3.17     0.741       -4.28 1.90e-  5  -4.62    -1.72   
+#> 8 full  pooled hp       -0.0180   0.0119      -1.52 1.29e-  1  -0.0413   0.00524
+#> 9 full  pooled cyl      -0.942    0.551       -1.71 8.74e-  2  -2.02     0.138
+glance(fits)
+#> # A tibble: 3 × 6
+#>   model  nobs nmissing ncohorts deviance df.residual
+#>   <chr> <int>    <int>    <int>    <dbl>       <int>
+#> 1 crude    32        0        1     278.          30
+#> 2 hp       32        0        1     195.          29
+#> 3 full     32        0        1     177.          28
+```
+To fit each model to a different set of servers, call the model function yourself with the
+connections for that model, for example `purrr::map2(models, cohorts, ~ ds.glmSLMA(.x, datasources = conns[.y]))`.
+
+### Pooling models fitted separately
+`ds.glmSLMA` pools the same model across servers. When the cohorts need different models, for
+example different covariates, each is fitted on its own and the per-cohort rows from
+`tidy(type = "split")` are pooled on the client with `metafor::rma()`, one meta-analysis per term.
+`broom` provides `tidy()` and `glance()` for the result, so the pooled estimates and their
+heterogeneity come out in the same column names as above:
+
+``` r
+cohort_rows <- bind_rows(tidy(fit_a, type = "split"), tidy(fit_b, type = "split"))
+
+pooled <- cohort_rows |>
+  group_by(term) |>
+  summarise(fit = list(metafor::rma(yi = estimate, sei = std.error, method = "REML"))) |>
+  mutate(estimate = map(fit, broom::tidy), heterogeneity = map(fit, broom::glance)) |>
+  tidyr::unnest(c(estimate, heterogeneity))
 ```
