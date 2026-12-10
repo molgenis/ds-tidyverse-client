@@ -438,3 +438,64 @@ ds.as_tibble(
   datasources = conns)
   ds.class("mtcars_tib")[[1]]
 ```
+
+## Working with models
+`dsBaseClient` fits the models; `dsTidyverseClient` adds `tidy()` and `glance()` methods from the
+`broom` family so that their results can be tabulated and combined with the usual tidyverse tools.
+The examples below use `ds.glm`, which fits one model across all servers. The same methods work for
+`ds.glmSLMA`, `ds.lmerSLMA` and `ds.glmerSLMA`, whose results also hold one block of rows per cohort.
+
+### Tidy coefficients and fit statistics
+`tidy()` returns one row per term, and `glance()` one row of model-level statistics. Both are
+tibbles, so they can be filtered, joined and plotted like any other.
+```{r}
+fit <- ds.glm("mpg ~ wt + hp", data = "mtcars", family = "gaussian")
+tidy(fit)
+glance(fit)
+```
+For the SLMA functions, `tidy()` returns the rows of each cohort followed by the pooled estimates,
+labelled `"pooled"` in the `cohort` column; `type = "combine"` or `type = "split"` returns one or the
+other, and `heterogeneity = TRUE` adds the heterogeneity statistics of the pooled estimates.
+
+### Fitting a series of models
+Analyses often compare models that differ in their covariates. `modelr::formulas()` builds the set
+of formulas from a shared response, with `add_predictors()` extending one formula into the next:
+```{r}
+require(modelr)
+
+models <- formulas(~ mpg,
+  crude = ~ wt,
+  hp = add_predictors(crude, ~ hp),
+  full = add_predictors(hp, ~ cyl)
+)
+```
+`ds.fit_with()` fits each formula with the model function given, passing the other arguments to
+every call. A model that fails, for example because of a disclosure trap or non-convergence, is left
+out with a warning naming it, and the rest are still returned:
+```{r}
+fits <- ds.fit_with(models, ds.glm, data = "mtcars", family = "gaussian")
+```
+`tidy()` and `glance()` on the result stack the models into one table each, with a `model` column
+taken from the names of the formulas:
+```{r}
+tidy(fits)
+glance(fits)
+```
+To fit each model to a different set of servers, call the model function yourself with the
+connections for that model, for example `purrr::map2(models, cohorts, ~ ds.glmSLMA(.x, datasources = conns[.y]))`.
+
+### Pooling models fitted separately
+`ds.glmSLMA` pools the same model across servers. When the cohorts need different models, for
+example different covariates, each is fitted on its own and the per-cohort rows from
+`tidy(type = "split")` are pooled on the client with `metafor::rma()`, one meta-analysis per term.
+`broom` provides `tidy()` and `glance()` for the result, so the pooled estimates and their
+heterogeneity come out in the same column names as above:
+```{r, eval = FALSE}
+cohort_rows <- bind_rows(tidy(fit_a, type = "split"), tidy(fit_b, type = "split"))
+
+pooled <- cohort_rows |>
+  group_by(term) |>
+  summarise(fit = list(metafor::rma(yi = estimate, sei = std.error, method = "REML"))) |>
+  mutate(estimate = map(fit, broom::tidy), heterogeneity = map(fit, broom::glance)) |>
+  tidyr::unnest(c(estimate, heterogeneity))
+```
